@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Public Park Complaint Tracker</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f7f1;
+    color: #263b2b;
+}
+
+/* HEADER */
+
+header {
+    background: #176b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #104d2b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #a9e9bd;
+}
+
+/* HOME SECTION */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: #d9efd9;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #176b3a;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #104d2b;
+}
+
+/* CONTAINER */
+
+.container {
+    background: white;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.container h2 {
+    color: #176b3a;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #176b3a;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #104d2b;
+}
+
+/* PAGE SECTIONS */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* COMPLAINT CARD */
+
+.complaint {
+    border: 1px solid #ddd;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 7px;
+    background: #fff;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    color: #176b3a;
+    font-weight: bold;
+}
+
+/* STATUS COLORS */
+
+.pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.progress {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.resolved {
+    color: #16803c;
+    font-weight: bold;
+}
+
+/* DASHBOARD */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: #e3f4e6;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat-box h3 {
+    font-size: 25px;
+    color: #176b3a;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #104d2b;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>🌳 Public Park & Garden Maintenance</h1>
+    <p>Complaint Tracking System</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('register')">Register Complaint</a>
+    <a onclick="showPage('track')">Track Complaint</a>
+    <a onclick="showPage('admin')">Admin Dashboard</a>
+</nav>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <h2>Keep Our Parks Clean & Green</h2>
+
+        <p>
+            Help us maintain clean, green and beautiful public parks.
+            Report maintenance problems and track your complaints easily.
+        </p>
+
+        <button class="btn" onclick="showPage('register')">
+            Register Complaint
+        </button>
+
+        <button class="btn" onclick="showPage('track')">
+            Track Complaint
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <h2>About Our Project</h2>
+
+        <p>
+            The Public Park and Garden Maintenance Complaint Tracker
+            is a web-based application designed to help citizens report
+            problems in public parks and gardens.
+        </p>
+
+        <br>
+
+        <h3>Our Main Objectives</h3>
+
+        <br>
+
+        <p>🌱 Maintain clean and green parks.</p>
+        <p>🗑️ Report garbage and waste problems.</p>
+        <p>💧 Report water and irrigation problems.</p>
+        <p>💡 Report damaged lights and equipment.</p>
+        <p>🌳 Improve public park maintenance.</p>
+
+    </div>
+
+</section>
+
+<!-- REGISTER COMPLAINT PAGE -->
+
+<section id="register" class="page">
+
+    <div class="container">
+
+        <h2>Register a Complaint</h2>
+
+        <form id="complaintForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+            placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+            placeholder="Enter 10 digit phone number"
+            pattern="[0-9]{10}" required>
+
+            <label>Park Name / Location</label>
+            <input type="text" id="location"
+            placeholder="Enter park name or location" required>
+
+            <label>Complaint Category</label>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>Garbage and Waste</option>
+                <option>Damaged Equipment</option>
+                <option>Water Supply Problem</option>
+                <option>Damaged Street Lights</option>
+                <option>Garden Maintenance</option>
+                <option>Broken Benches</option>
+                <option>Other</option>
+            </select>
+
+            <label>Complaint Description</label>
+
+            <textarea id="description"
+            placeholder="Describe your problem..."
+            required></textarea>
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <div id="successMessage"></div>
+
+    </div>
+
+</section>
+
+<!-- TRACK COMPLAINT PAGE -->
+
+<section id="track" class="page">
+
+    <div class="container">
+
+        <h2>Track Your Complaint</h2>
+
+        <p>Enter your complaint ID to check its current status.</p>
+
+        <input type="text" id="searchId"
+        placeholder="Enter Complaint ID">
+
+        <button onclick="trackComplaint()">
+            Search Complaint
+        </button>
+
+        <div id="trackResult"></div>
+
+    </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="admin" class="page">
+
+    <div class="container">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3 id="totalCount">0</h3>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="pendingCount">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resolvedCount">0</h3>
+                <p>Resolved</p>
+            </div>
+
+        </div>
+
+        <h2>All Complaints</h2>
+
+        <div id="complaintList"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Public Park & Garden Maintenance</p>
+    <p>College Project</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// NAVIGATION FUNCTION
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    if (pageId === "admin") {
+        displayComplaints();
+    }
+}
+
+
+// GET COMPLAINTS FROM LOCAL STORAGE
+
+function getComplaints() {
+
+    return JSON.parse(
+        localStorage.getItem("parkComplaints") || "[]"
+    );
+
+}
+
+
+// SAVE COMPLAINTS
+
+function saveComplaints(data) {
+
+    localStorage.setItem(
+        "parkComplaints",
+        JSON.stringify(data)
+    );
+
+}
+
+
+// REGISTER COMPLAINT
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let complaints = getComplaints();
+
+    let complaint = {
+
+        id: "PARK" + Date.now(),
+
+        name: document.getElementById("name").value,
+
+        email: document.getElementById("email").value,
+
+        phone: document.getElementById("phone").value,
+
+        location: document.getElementById("location").value,
+
+        category: document.getElementById("category").value,
+
+        description: document.getElementById("description").value,
+
+        date: new Date().toLocaleDateString(),
+
+        status: "Pending"
+
+    };
+
+    complaints.push(complaint);
+
+    saveComplaints(complaints);
+
+    document.getElementById("successMessage").innerHTML =
+        "<p class='status'>Complaint submitted successfully!</p>" +
+        "<p>Your Complaint ID: <b>" + complaint.id + "</b></p>" +
+        "<p>Please save this ID to track your complaint.</p>";
+
+    document.getElementById("complaintForm").reset();
+
+});
+
+
+// TRACK COMPLAINT
+
+function trackComplaint() {
+
+    let search = document.getElementById("searchId")
+    .value.trim().toUpperCase();
+
+    let complaints = getComplaints();
+
+    let result = complaints.find(c =>
+        c.id.toUpperCase() === search
+    );
+
+    let output = document.getElementById("trackResult");
+
+    output.innerHTML = "";
+
+    if (!result) {
+
+        output.textContent = "Complaint not found. Please check your ID.";
+        return;
+
+    }
+
+    let card = document.createElement("div");
+    card.className = "complaint";
+
+    let details = [
+        ["Complaint ID", result.id],
+        ["Name", result.name],
+        ["Park Location", result.location],
+        ["Category", result.category],
+        ["Description", result.description],
+        ["Date", result.date],
+        ["Status", result.status]
+    ];
+
+    details.forEach(item => {
+
+        let p = document.createElement("p");
+        let strong = document.createElement("strong");
+
+        strong.textContent = item[0] + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(item[1]));
+
+        if (item[0] === "Status") {
+            p.className = result.status.toLowerCase() === "resolved"
+                ? "resolved"
+                : result.status.toLowerCase() === "in progress"
+                ? "progress"
+                : "pending";
+        }
+
+        card.appendChild(p);
+
+    });
+
+    output.appendChild(card);
+
+}
+
+
+// DISPLAY ALL COMPLAINTS
+
+function displayComplaints() {
+
+    let complaints = getComplaints();
+
+    let list = document.getElementById("complaintList");
+
+    list.innerHTML = "";
+
+    document.getElementById("totalCount").textContent =
+        complaints.length;
+
+    document.getElementById("pendingCount").textContent =
+        complaints.filter(c => c.status === "Pending").length;
+
+    document.getElementById("resolvedCount").textContent =
+        complaints.filter(c => c.status === "Resolved").length;
+
+    if (complaints.length === 0) {
+
+        list.textContent = "No complaints registered yet.";
+        return;
+
+    }
+
+    complaints.forEach((c, index) => {
+
+        let card = document.createElement("div");
+        card.className = "complaint";
+
+        let heading = document.createElement("h3");
+        heading.textContent = "Complaint ID: " + c.id;
+
+        card.appendChild(heading);
+
+        let details = [
+            "Name: " + c.name,
+            "Location: " + c.location,
+            "Category: " + c.category,
+            "Description: " + c.description,
+            "Date: " + c.date
+        ];
+
+        details.forEach(value => {
+
+            let p = document.createElement("p");
+            p.textContent = value;
+            card.appendChild(p);
+
+        });
+
+        let status = document.createElement("p");
+        status.textContent = "Status: " + c.status;
+        status.className =
+            c.status === "Resolved" ? "resolved" :
+            c.status === "In Progress" ? "progress" : "pending";
+
+        card.appendChild(status);
+
+        let label = document.createElement("label");
+        label.textContent = "Update Complaint Status";
+
+        let select = document.createElement("select");
+
+        ["Pending", "In Progress", "Resolved"].forEach(value => {
+
+            let option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+
+        });
+
+        select.value = c.status;
+
+        let updateButton = document.createElement("button");
+        updateButton.textContent = "Update Status";
+
+        updateButton.addEventListener("click", function() {
+
+            let latest = getComplaints();
+
+            latest[index].status = select.value;
+
+            saveComplaints(latest);
+
+            displayComplaints();
+
+            alert("Complaint status updated successfully!");
+
+        });
+
+        card.appendChild(label);
+        card.appendChild(select);
+        card.appendChild(updateButton);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+// INITIALIZE DASHBOARD
+
+displayComplaints();
+
+</script>
+
+</body>
+</html>
